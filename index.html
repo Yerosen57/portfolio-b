@@ -15,11 +15,8 @@
 :root {
     --primary: #CF9FFF;
     --primary-dark: #A66DE0;
-    --primary-light: #E9D5FF;
     --ink: #21182B;
     --muted: #766C80;
-    --white: #FFFFFF;
-    --surface: #FBF8FF;
     --border: rgba(166,109,224,.2);
 }
 
@@ -46,17 +43,6 @@ button {
     font: inherit;
 }
 
-/* INTERACTIVE BACKGROUND */
-
-#interactive-bg {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    pointer-events: none;
-}
-
 .background-glow {
     position: fixed;
     inset: 0;
@@ -68,21 +54,13 @@ button {
         linear-gradient(135deg, #FCFAFF, #F8F1FF);
 }
 
-.cursor-glow {
+#interactive-bg {
     position: fixed;
-    width: 360px;
-    height: 360px;
-    border-radius: 50%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
     pointer-events: none;
-    z-index: -1;
-    background: radial-gradient(circle, rgba(207,159,255,.2), transparent 70%);
-    transform: translate(-50%, -50%);
-    transition: opacity .3s;
-    opacity: 0;
-}
-
-body:hover .cursor-glow {
-    opacity: 1;
 }
 
 .grid-overlay {
@@ -98,6 +76,18 @@ body:hover .cursor-glow {
     mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
+.cursor-glow {
+    position: fixed;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle, rgba(207,159,255,.2), transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
 /* NAVIGATION */
 
 nav {
@@ -109,7 +99,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(252,250,255,.82);
+    background: rgba(252,250,255,.85);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(207,159,255,.15);
 }
@@ -371,10 +361,6 @@ section {
     font-size: 55px;
 }
 
-.photo-inner img:not([src=""]) + .photo-placeholder {
-    display: none;
-}
-
 .photo-decoration {
     position: absolute;
     width: 75px;
@@ -512,77 +498,71 @@ section {
 /* PROJECT */
 
 .project-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-    padding: 25px;
     background: white;
     border: 1px solid var(--border);
     border-radius: 25px;
-    box-shadow: 0 15px 45px rgba(90,50,120,.05);
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(90,50,120,.06);
+    transition: .35s;
 }
 
-.project-preview {
-    min-height: 300px;
-    border-radius: 18px;
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 55px rgba(166,109,224,.13);
+}
+
+.project-image-wrapper {
+    width: 100%;
+    height: 380px;
     background: linear-gradient(135deg, #E9D5FF, #CF9FFF);
-    padding: 25px;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+}
+
+.project-card:hover .project-image-wrapper img {
+    transform: scale(1.04);
+}
+
+.project-image-placeholder {
+    position: absolute;
+    inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    gap: 14px;
+    color: #70449A;
+    text-align: center;
+    padding: 25px;
 }
 
-.browser-window {
-    width: 100%;
-    max-width: 440px;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 15px 40px rgba(60,30,80,.15);
+.project-image-placeholder i {
+    font-size: 55px;
 }
 
-.browser-top {
-    height: 30px;
-    background: #F8F3FC;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 0 12px;
-}
-
-.browser-top span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #CF9FFF;
-}
-
-.browser-content {
-    padding: 23px;
-    min-height: 190px;
-}
-
-.browser-content h4 {
+.project-image-placeholder h3 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 24px;
-    margin-bottom: 8px;
+    font-size: 22px;
 }
 
-.browser-content p {
-    font-size: 11px;
-    color: var(--muted);
+.project-image-placeholder p {
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-.fake-image {
-    height: 85px;
-    margin-top: 15px;
-    border-radius: 9px;
-    background: linear-gradient(120deg, #C49AE9, #F1D9FF, #B58BE0);
+.project-content {
+    padding: 30px 35px 35px;
 }
 
-.project-info .project-type {
+.project-type {
     color: #9561C2;
     font-weight: 700;
     font-size: 12px;
@@ -590,16 +570,17 @@ section {
     text-transform: uppercase;
 }
 
-.project-info h3 {
+.project-content h3 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 29px;
-    margin: 14px 0;
+    margin: 12px 0;
 }
 
-.project-info p {
+.project-content p {
     color: var(--muted);
     line-height: 1.9;
     margin-bottom: 20px;
+    max-width: 750px;
 }
 
 .project-tags {
@@ -791,7 +772,7 @@ footer strong {
     color: var(--primary-dark);
 }
 
-/* REVEAL ANIMATION */
+/* REVEAL */
 
 .reveal {
     opacity: 0;
@@ -818,6 +799,10 @@ footer strong {
 
     .about-container {
         gap: 30px;
+    }
+
+    .project-image-wrapper {
+        height: 300px;
     }
 }
 
@@ -882,8 +867,7 @@ footer strong {
         width: 280px;
     }
 
-    .about-container,
-    .project-card {
+    .about-container {
         grid-template-columns: 1fr;
     }
 
@@ -896,8 +880,16 @@ footer strong {
         padding: 22px 12px;
     }
 
-    .project-preview {
-        min-height: 240px;
+    .project-image-wrapper {
+        height: 230px;
+    }
+
+    .project-content {
+        padding: 25px 22px;
+    }
+
+    .project-content h3 {
+        font-size: 24px;
     }
 
     footer {
@@ -985,7 +977,6 @@ footer strong {
         </div>
 
         <div class="hero-socials">
-            <!-- Replace # with your actual social media links -->
             <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
             <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -995,7 +986,7 @@ footer strong {
     <div class="photo-area reveal">
         <div class="photo-frame">
             <div class="photo-inner">
-                <img src="images/beki.jpg" alt="Bereket Alemayehu" id="profileImage">
+                <img src="profile.jpg" alt="Bereket Alemayehu" id="profileImage">
                 <div class="photo-placeholder" id="photoPlaceholder">
                     <i class="fas fa-user"></i>
                     <span>Add your photo as profile.jpg</span>
@@ -1108,22 +1099,37 @@ footer strong {
 
     <div class="project-card reveal">
 
-        <div class="project-preview">
-            <div class="browser-window">
-                <div class="browser-top">
-                    <span></span><span></span><span></span>
-                </div>
+        <!--
+            ADD YOUR PROJECT IMAGE HERE.
 
-                <div class="browser-content">
-                    <h4>Explore the world.</h4>
-                    <p>Discover beautiful destinations and plan your next adventure.</p>
-                    <div class="fake-image"></div>
-                </div>
+            Save your travel landing page screenshot as:
+            travel-project.jpg
+
+            Put it in the SAME folder as index.html.
+        -->
+
+        <div class="project-image-wrapper">
+
+            <img
+                src="travel-project.jpg"
+                alt="Screenshot of Bereket's Travel Landing Page"
+                id="travelProjectImage"
+            >
+
+            <div class="project-image-placeholder" id="projectPlaceholder">
+                <i class="fas fa-image"></i>
+                <h3>Your Travel Project Image Goes Here</h3>
+                <p>
+                    Save your screenshot as <strong>travel-project.jpg</strong>
+                    in the same folder as index.html.
+                </p>
             </div>
+
         </div>
 
-        <div class="project-info">
+        <div class="project-content">
             <span class="project-type">WEB DESIGN & DEVELOPMENT</span>
+
             <h3>Travel Landing Page</h3>
 
             <p>
@@ -1139,6 +1145,7 @@ footer strong {
                 <span>JavaScript</span>
             </div>
 
+           
         </div>
 
     </div>
@@ -1241,17 +1248,16 @@ footer strong {
 <script>
 
 /* --------------------------------
-   YOUR CONTACT EMAIL
+   EMAIL ADDRESS
 -------------------------------- */
 
-// Replace this with your real email address.
 const EMAIL_ADDRESS = "your-email@example.com";
 
 document.getElementById("displayEmail").textContent = EMAIL_ADDRESS;
 
 
 /* --------------------------------
-   INTERACTIVE CURSOR BACKGROUND
+   INTERACTIVE BACKGROUND
 -------------------------------- */
 
 const canvas = document.getElementById("interactive-bg");
@@ -1259,7 +1265,9 @@ const ctx = canvas.getContext("2d");
 const cursorGlow = document.getElementById("cursorGlow");
 
 let width, height;
+
 let particles = [];
+
 let mouse = {
     x: -1000,
     y: -1000,
@@ -1301,40 +1309,34 @@ class Particle {
     }
 
     update() {
-        // Particles slowly return to their original positions.
-        let dx = this.originX - this.x;
-        let dy = this.originY - this.y;
+        this.vx += (this.originX - this.x) * this.speed;
+        this.vy += (this.originY - this.y) * this.speed;
 
-        this.vx += dx * this.speed;
-        this.vy += dy * this.speed;
-
-        // Cursor interaction: gently push nearby particles away.
         if (mouse.active) {
-            let mx = this.x - mouse.x;
-            let my = this.y - mouse.y;
+            let dx = this.x - mouse.x;
+            let dy = this.y - mouse.y;
 
-            let distance = Math.sqrt(mx * mx + my * my);
+            let distance = Math.sqrt(dx * dx + dy * dy);
             let radius = 150;
 
             if (distance < radius && distance > 0) {
                 let force = (radius - distance) / radius;
-                let angle = Math.atan2(my, mx);
+                let angle = Math.atan2(dy, dx);
 
                 this.vx += Math.cos(angle) * force * 1.5;
                 this.vy += Math.sin(angle) * force * 1.5;
             }
         }
 
-        // Click creates a stronger ripple.
         if (mouse.click > 0) {
-            let mx = this.x - mouse.x;
-            let my = this.y - mouse.y;
+            let dx = this.x - mouse.x;
+            let dy = this.y - mouse.y;
 
-            let distance = Math.sqrt(mx * mx + my * my);
+            let distance = Math.sqrt(dx * dx + dy * dy);
 
             if (distance < 230 && distance > 0) {
                 let force = (230 - distance) / 230;
-                let angle = Math.atan2(my, mx);
+                let angle = Math.atan2(dy, dx);
 
                 this.vx += Math.cos(angle) * force * mouse.click * 2.2;
                 this.vy += Math.sin(angle) * force * mouse.click * 2.2;
@@ -1351,8 +1353,7 @@ class Particle {
     draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-
-        ctx.fillStyle = `rgba(166, 109, 224, ${this.alpha})`;
+        ctx.fillStyle = `rgba(166,109,224,${this.alpha})`;
         ctx.fill();
     }
 }
@@ -1417,6 +1418,7 @@ window.addEventListener("pointermove", (event) => {
 
     cursorGlow.style.left = event.clientX + "px";
     cursorGlow.style.top = event.clientY + "px";
+    cursorGlow.style.opacity = "1";
 });
 
 window.addEventListener("pointerleave", () => {
@@ -1496,10 +1498,8 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     const subject = encodeURIComponent("Portfolio Contact");
     const body = encodeURIComponent(message);
 
-    const mailtoLink =
+    window.location.href =
         `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
-
-    window.location.href = mailtoLink;
 });
 
 
@@ -1551,7 +1551,7 @@ document.querySelectorAll(".reveal").forEach(element => {
 
 
 /* --------------------------------
-   PROFILE PHOTO FALLBACK
+   PROFILE IMAGE
 -------------------------------- */
 
 const profileImage = document.getElementById("profileImage");
@@ -1565,6 +1565,24 @@ profileImage.addEventListener("error", () => {
 profileImage.addEventListener("load", () => {
     photoPlaceholder.style.display = "none";
     profileImage.style.display = "block";
+});
+
+
+/* --------------------------------
+   TRAVEL PROJECT IMAGE
+-------------------------------- */
+
+const travelImage = document.getElementById("travelProjectImage");
+const projectPlaceholder = document.getElementById("projectPlaceholder");
+
+travelImage.addEventListener("error", () => {
+    travelImage.style.display = "none";
+    projectPlaceholder.style.display = "flex";
+});
+
+travelImage.addEventListener("load", () => {
+    travelImage.style.display = "block";
+    projectPlaceholder.style.display = "none";
 });
 
 
