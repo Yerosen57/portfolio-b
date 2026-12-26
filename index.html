@@ -8,484 +8,358 @@
 
 <style>
 :root {
-  --primary: #CF9FFF;
-  --dark: #292333;
-  --light: #ffffff;
-  --muted: #77717f;
-  --border: #eee8f5;
-  --lavender-dark: #9569c5;
+    --primary: #CF9FFF;
+    --dark: #9569c5;
+    --text: #292333;
+    --muted: #77717f;
+    --white: #ffffff;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--dark);
-  overflow-x: hidden;
+    background: white;
+    color: var(--text);
+    overflow-x: hidden;
 }
 
 #background {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
-}
-
-.cursor-glow {
-  position: fixed;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #cf9fff25, transparent 70%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font: inherit;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
 }
 
 header {
-  width: 100%;
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: fixed;
-  top: 0;
-  z-index: 10;
-  background: #ffffffed;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: var(--lavender-dark);
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--dark);
 }
 
 nav {
-  display: flex;
-  gap: 30px;
+    display: flex;
+    gap: 28px;
 }
 
 nav a {
-  color: #625a6d;
-  font-size: 14px;
-  transition: .3s;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 nav a:hover {
-  color: var(--lavender-dark);
+    color: var(--dark);
 }
 
 section {
-  padding: 110px 10%;
+    padding: 90px 8%;
 }
 
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
 }
 
 .hero-content {
-  max-width: 620px;
+    max-width: 600px;
 }
 
-.intro {
-  color: var(--lavender-dark);
-  font-size: 17px;
-  margin-bottom: 15px;
+.hero-content .hello {
+    color: var(--dark);
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
-h1 {
-  font-size: clamp(42px, 6vw, 70px);
-  line-height: 1.12;
-  margin-bottom: 20px;
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 18px;
 }
 
-h1 span,
-.section-title span {
-  color: #a77bd8;
+.hero h1 span {
+    color: var(--dark);
 }
 
-.hero-content p {
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.8;
-  margin-bottom: 30px;
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.profile {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    padding: 9px;
+    background: linear-gradient(135deg, var(--primary), white);
+    box-shadow: 0 10px 40px rgba(149,105,197,0.18);
+    flex-shrink: 0;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .btn {
-  display: inline-block;
-  padding: 14px 27px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #292333;
-  font-weight: bold;
-  border: 2px solid var(--primary);
-  cursor: pointer;
-  transition: .3s;
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: var(--primary);
+    color: #292333;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .btn:hover {
-  background: transparent;
-  color: var(--lavender-dark);
-  transform: translateY(-4px);
-}
-
-.outline-btn {
-  background: transparent;
-  color: var(--lavender-dark);
-  margin-left: 12px;
-}
-
-.profile-container {
-  width: 320px;
-  height: 380px;
-  flex-shrink: 0;
-  border: 3px solid var(--primary);
-  border-radius: 25px;
-  overflow: hidden;
-  box-shadow: 0 12px 40px #cf9fff35;
-  transform: rotate(3deg);
-  transition: .4s;
-}
-
-.profile-container:hover {
-  transform: rotate(0deg) scale(1.03);
-}
-
-.profile-container img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    background: var(--dark);
+    color: white;
+    transform: translateY(-3px);
 }
 
 .section-title {
-  text-align: center;
-  font-size: 38px;
-  margin-bottom: 55px;
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--dark);
 }
 
 .about-content {
-  max-width: 800px;
-  margin: auto;
-  text-align: center;
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 2;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 17px;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+.skills-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
-.skill-card {
-  background: white;
-  padding: 35px 15px;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #29233308;
-  transition: .3s;
+.skill {
+    background: #faf7ff;
+    border: 1px solid #eadcff;
+    padding: 18px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
-.skill-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-8px);
-  box-shadow: 0 10px 30px #cf9fff25;
+.skill:hover {
+    transform: translateY(-5px);
+    background: #f1e5ff;
 }
-
-.skill-card h3 {
-  color: var(--lavender-dark);
-  font-size: 20px;
-}
-
-.skill-card p {
-  color: var(--muted);
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-/* PROJECT SECTION */
 
 .project-card {
-  max-width: 1000px;
-  margin: auto;
-  background: white;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 10px 35px #2923330c;
-  transition: .3s;
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #eee5f8;
+    box-shadow: 0 10px 35px rgba(100,70,130,0.09);
+    transition: 0.3s;
 }
 
 .project-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-5px);
+    transform: translateY(-7px);
 }
 
 .project-preview {
-  width: 100%;
-  height: 470px;
-  overflow: hidden;
-  background: #f7f3fb;
+    width: 100%;
+    height: 300px;
+    background: #faf7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
 .project-preview img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: transform .5s;
-}
-
-.project-card:hover .project-preview img {
-  transform: scale(1.02);
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .project-info {
-  padding: 30px;
+    padding: 25px;
 }
 
 .project-info h3 {
-  color: var(--lavender-dark);
-  font-size: 25px;
-  margin-bottom: 13px;
+    font-size: 23px;
+    margin-bottom: 12px;
 }
 
 .project-info p {
-  color: var(--muted);
-  line-height: 1.8;
-  margin-bottom: 20px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
 }
-
-.project-tags {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.project-tags span {
-  color: var(--lavender-dark);
-  background: #cf9fff25;
-  padding: 8px 13px;
-  border-radius: 6px;
-  font-size: 13px;
-}
-
-/* CONTACT SECTION */
 
 .contact-section {
-  text-align: center;
+    text-align: center;
 }
 
 .contact-section p {
-  color: var(--muted);
-  margin-bottom: 25px;
-  line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 25px;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  background: #fcfaff;
-}
-
-footer span {
-  color: var(--lavender-dark);
-}
-
-/* CONTACT POPUP */
+/* Contact popup */
 
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #29233380;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,40,0.45);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 .modal.active {
-  display: flex;
+    display: flex;
 }
 
 .modal-content {
-  background: white;
-  border: 1px solid var(--primary);
-  border-radius: 16px;
-  padding: 35px;
-  width: 100%;
-  max-width: 450px;
-  position: relative;
-  box-shadow: 0 0 40px #cf9fff40;
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
 }
 
 .modal-content h2 {
-  color: var(--lavender-dark);
-  margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
-.modal-content p {
-  color: var(--muted);
-  margin-bottom: 12px;
-  line-height: 1.6;
-}
-
-.email {
-  color: var(--lavender-dark);
-  word-break: break-word;
-  margin-bottom: 20px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 130px;
-  resize: vertical;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #e4dbea;
-  background: #fcfaff;
-  color: var(--dark);
-  font: inherit;
-  margin-bottom: 18px;
-  outline: none;
-}
-
-textarea:focus {
-  border-color: var(--primary);
+.modal-content .email {
+    color: var(--dark);
+    margin-bottom: 20px;
+    word-break: break-word;
 }
 
 .close {
-  position: absolute;
-  right: 18px;
-  top: 12px;
-  font-size: 27px;
-  color: var(--muted);
-  cursor: pointer;
-  background: none;
-  border: none;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 27px;
+    border: none;
+    background: none;
+    cursor: pointer;
 }
 
-.close:hover {
-  color: var(--lavender-dark);
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #e4d9ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
 }
 
-/* FORM RESPONSE */
+form input:focus,
+form textarea:focus {
+    border-color: var(--dark);
+}
+
+form textarea {
+    height: 120px;
+    resize: vertical;
+}
 
 #formResponse {
-  display: none;
-  margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #f4edfc;
-  color: #8055b2;
-  font-size: 14px;
-  line-height: 1.6;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
 }
 
-#formResponse.show {
-  display: block;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 850px) {
-  .hero {
-    flex-direction: column-reverse;
-    justify-content: center;
+footer {
     text-align: center;
-    padding-top: 140px;
-  }
-
-  .profile-container {
-    width: 240px;
-    height: 280px;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .project-preview {
-    height: 350px;
-  }
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #f0eaf5;
 }
 
-@media (max-width: 520px) {
-  header {
-    padding: 18px 5%;
-    flex-direction: column;
-    gap: 15px;
-  }
+@media (max-width: 750px) {
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
 
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+    nav {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-  section {
-    padding: 90px 7%;
-  }
+    nav a {
+        font-size: 14px;
+    }
 
-  .skills-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+    section {
+        padding: 65px 6%;
+    }
 
-  .project-preview {
-    height: 230px;
-  }
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 55px;
+    }
 
-  .outline-btn {
-    margin: 12px 0 0;
-  }
+    .profile {
+        width: 220px;
+        height: 220px;
+    }
+
+    .project-preview {
+        height: 220px;
+    }
 }
 </style>
 </head>
@@ -493,425 +367,192 @@ textarea:focus {
 <body>
 
 <canvas id="background"></canvas>
-<div class="cursor-glow" id="cursorGlow"></div>
 
 <header>
-  <a href="#home" class="logo">Bereket.</a>
+    <div class="logo">Bereket.</div>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
 <!-- HOME -->
+
 <section class="hero" id="home">
 
-  <div class="hero-content reveal">
-    <div class="intro">Hello, I'm</div>
+    <div class="hero-content">
+        <div class="hello">HELLO, WELCOME TO MY PORTFOLIO</div>
 
-    <h1>Bereket <span>Alemayehu</span></h1>
+        <h1>I'm <span>Bereket Alemayehu</span></h1>
 
-    <p>
-      An aspiring web developer passionate about creating
-      beautiful, creative, and user-friendly digital experiences.
-    </p>
+        <p>
+            A creative and enthusiastic learner interested in web design
+            and development. I enjoy turning ideas into simple,
+            beautiful digital experiences.
+        </p>
 
-    <a href="#projects" class="btn">View My Work</a>
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
 
-    <button class="btn outline-btn" onclick="openModal()">
-      Contact Me
-    </button>
-  </div>
-
-  <div class="profile-container reveal">
-    <img src="images/beki.jpg" alt="Bereket Alemayehu">
-  </div>
+    <div class="profile">
+        <img src="images/beki.jpg" alt="Bereket Alemayehu">
+    </div>
 
 </section>
 
 <!-- ABOUT -->
+
 <section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
 
-  <h2 class="section-title reveal">About <span>Me</span></h2>
-
-  <div class="about-content reveal">
-    <p>
-      My name is Bereket Alemayehu. I am interested in web development
-      and digital design. I enjoy turning ideas into visually appealing
-      and functional websites.
-    </p>
-
-    <p>
-      I am continuously learning and improving my skills while exploring
-      new ways to combine creativity and technology.
-    </p>
-  </div>
-
+    <div class="about-content">
+        <p>
+            My name is Bereket Alemayehu. I am passionate about creativity,
+            technology, and learning new skills. I enjoy designing websites
+            and exploring ways to make digital experiences more engaging.
+            I am always looking for opportunities to learn, improve,
+            and bring new ideas to life.
+        </p>
+    </div>
 </section>
 
 <!-- SKILLS -->
+
 <section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
 
-  <h2 class="section-title reveal">My <span>Skills</span></h2>
-
-  <div class="skills-grid">
-
-    <div class="skill-card reveal">
-      <h3>HTML</h3>
-      <p>Building website structures</p>
+    <div class="skills-container">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Basic Bootstrap</div>
     </div>
-
-    <div class="skill-card reveal">
-      <h3>CSS</h3>
-      <p>Styling and visual design</p>
-    </div>
-
-    <div class="skill-card reveal">
-      <h3>JavaScript</h3>
-      <p>Adding interactivity</p>
-    </div>
-
-    <div class="skill-card reveal">
-      <h3>Bootstrap</h3>
-      <p>Basic responsive layouts</p>
-    </div>
-
-  </div>
-
 </section>
 
 <!-- PROJECTS -->
+
 <section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
 
-  <h2 class="section-title reveal">My <span>Project</span></h2>
+    <div class="project-card">
 
-  <div class="project-card reveal">
+        <div class="project-preview">
+            <img src="images/img.webp" alt="Travel Landing Page Preview">
+        </div>
 
-    <div class="project-preview">
-      <img
-        src="images/img.webp"
-        alt="Travel Landing Page screenshot"
-      >
-    </div>
+        <div class="project-info">
+            <h3>Travel Landing Page</h3>
 
-    <div class="project-info">
+            <p>
+                A travel landing page designed to introduce visitors
+                to travel destinations through an attractive and
+                user-friendly layout.
+            </p>
 
-      <h3>Travel Landing Page</h3>
-
-      <p>
-        A travel-themed landing page designed to present destinations
-        and create an engaging browsing experience. This project
-        demonstrates my skills in website structure, styling, and design.
-      </p>
-
-      <div class="project-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-      </div>
-
-      <a href="#" class="btn" target="_blank" rel="noopener">
-        View Project
-      </a>
+            <a href="#" class="btn">View Project</a>
+        </div>
 
     </div>
-
-  </div>
-
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact-section">
 
-  <h2 class="section-title reveal">
-    Let's <span>Connect</span>
-  </h2>
+<section class="contact-section" id="contact">
+    <h2 class="section-title">Contact <span>Me</span></h2>
 
-  <p class="reveal">
-    Have a project idea or an opportunity to discuss?
-    Feel free to get in touch.
-  </p>
+    <p>Have a question or want to work together? Feel free to contact me.</p>
 
-  <button class="btn reveal" onclick="openModal()">
-    Contact Me
-  </button>
-
+    <button class="btn" onclick="openModal()">Contact Me</button>
 </section>
 
-<footer>
-  <p>© 2026 <span>Bereket Alemayehu</span>. All rights reserved.</p>
-</footer>
+<!-- CONTACT POPUP -->
 
-<!-- CONTACT MODAL -->
 <div class="modal" id="contactModal">
 
-  <div class="modal-content">
+    <div class="modal-content">
 
-    <button class="close" onclick="closeModal()" aria-label="Close">
-      &times;
-    </button>
+        <button class="close" onclick="closeModal()">&times;</button>
 
-    <h2>Get In Touch</h2>
+        <h2>Send Me a Message</h2>
 
-    <p>You can reach me through email:</p>
+        <p class="email">your-email@example.com</p>
 
-    <div class="email" id="emailText">
-      your-email@example.com
+        <form id="contactForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <textarea
+                id="message"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+            <p id="formResponse" aria-live="polite"></p>
+
+        </form>
+
     </div>
-
-    <p>Or write me a message below:</p>
-
-    <form id="contactForm">
-
-      <textarea
-        id="message"
-        placeholder="Write your message here..."
-        required
-      ></textarea>
-
-      <button type="submit" class="btn">
-        Send Message
-      </button>
-
-      <p id="formResponse" role="status" aria-live="polite"></p>
-
-    </form>
-
-  </div>
-
 </div>
+
+<footer>
+    <p>© 2026 Bereket Alemayehu. All Rights Reserved.</p>
+</footer>
 
 <script>
 
-// YOUR EMAIL ADDRESS
-const emailAddress = "your-email@example.com";
+/* CONTACT POPUP */
 
-document.getElementById("emailText").textContent = emailAddress;
-
-
-// CONTACT POPUP
 const modal = document.getElementById("contactModal");
 
 function openModal() {
-  modal.classList.add("active");
+    modal.classList.add("active");
 }
 
 function closeModal() {
-  modal.classList.remove("active");
+    modal.classList.remove("active");
 }
 
 modal.addEventListener("click", function(event) {
-  if (event.target === modal) {
-    closeModal();
-  }
+    if (event.target === modal) {
+        closeModal();
+    }
 });
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeModal();
-  }
-});
+/* CONTACT FORM */
 
-
-// CONTACT FORM WITH RESPONSE
 const contactForm = document.getElementById("contactForm");
-const messageInput = document.getElementById("message");
-const response = document.getElementById("formResponse");
+const formResponse = document.getElementById("formResponse");
 
 contactForm.addEventListener("submit", function(event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  const message = messageInput.value.trim();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-  response.classList.remove("show");
-
-  if (!message) {
-    response.textContent = "Please write a message before sending.";
-    response.classList.add("show");
-    return;
-  }
-
-  if (emailAddress === "your-email@example.com") {
-    response.textContent =
-      "Please configure the portfolio email address before sending a message.";
-    response.classList.add("show");
-    return;
-  }
-
-  const subject = encodeURIComponent("Portfolio Contact");
-  const body = encodeURIComponent(message);
-
-  response.textContent =
-    "Your email app is opening. Please press Send in your email app to complete delivery.";
-
-  response.classList.add("show");
-
-  window.location.href =
-    `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-});
-
-
-// SCROLL REVEAL
-const observer = new IntersectionObserver(function(entries) {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
+    if (!name || !email || !message) {
+        formResponse.style.color = "red";
+        formResponse.textContent = "Please fill in all fields.";
+        return;
     }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-
-
-// INTERACTIVE BACKGROUND
-const canvas = document.getElementById("background");
-const ctx = canvas.getContext("2d");
-const glow = document.getElementById("cursorGlow");
-
-let particles = [];
-let mouse = { x: null, y: null };
-let ripples = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  createParticles();
-}
-
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 0.5;
-    this.vy = (Math.random() - 0.5) * 0.5;
-    this.radius = Math.random() * 2 + 1;
-  }
-
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-
-    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-    if (mouse.x !== null && mouse.y !== null) {
-      const dx = this.x - mouse.x;
-      const dy = this.y - mouse.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 120 && distance > 0) {
-        const force = (120 - distance) / 120;
-        this.x += (dx / distance) * force * 2;
-        this.y += (dy / distance) * force * 2;
-      }
-    }
-  }
-
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(157, 112, 210, 0.55)";
-    ctx.fill();
-  }
-}
-
-function createParticles() {
-  const count = Math.min(
-    100,
-    Math.floor((canvas.width * canvas.height) / 11000)
-  );
-
-  particles = [];
-
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
-}
-
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach((particle, index) => {
-    particle.update();
-    particle.draw();
-
-    for (let j = index + 1; j < particles.length; j++) {
-      const other = particles[j];
-      const dx = particle.x - other.x;
-      const dy = particle.y - other.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 110) {
-        ctx.beginPath();
-        ctx.moveTo(particle.x, particle.y);
-        ctx.lineTo(other.x, other.y);
-        ctx.strokeStyle =
-          `rgba(157, 112, 210, ${0.35 * (1 - distance / 110)})`;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
-    }
-  });
-
-  ripples.forEach((ripple, index) => {
-    ripple.radius += 2;
-    ripple.alpha -= 0.015;
-
-    ctx.beginPath();
-    ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-    ctx.strokeStyle =
-      `rgba(157, 112, 210, ${Math.max(0, ripple.alpha)})`;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    if (ripple.alpha <= 0) {
-      ripples.splice(index, 1);
-    }
-  });
-
-  requestAnimationFrame(animate);
-}
-
-window.addEventListener("mousemove", function(event) {
-  mouse.x = event.clientX;
-  mouse.y = event.clientY;
-
-  glow.style.left = event.clientX + "px";
-  glow.style.top = event.clientY + "px";
-});
-
-window.addEventListener("mouseout", function(event) {
-  if (!event.relatedTarget) {
-    mouse.x = null;
-    mouse.y = null;
-  }
-});
-
-window.addEventListener("click", function(event) {
-  ripples.push({
-    x: event.clientX,
-    y: event.clientY,
-    radius: 0,
-    alpha: 0.6
-  });
-});
-
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
-animate();
-  contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
 
     const subject = encodeURIComponent("Portfolio Contact Message");
     const body = encodeURIComponent(
@@ -921,11 +562,127 @@ animate();
     window.location.href =
         `mailto:your-email@example.com?subject=${subject}&body=${body}`;
 
-    formResponse.textContent = "Message sent successfully!";
     formResponse.style.color = "green";
+    formResponse.textContent = "Message sent successfully!";
 
     contactForm.reset();
 });
+
+/* INTERACTIVE BACKGROUND */
+
+const canvas = document.getElementById("background");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let mouse = { x: null, y: null };
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    particles = [];
+
+    const count = Math.min(
+        65,
+        Math.floor((canvas.width * canvas.height) / 16000)
+    );
+
+    for (let i = 0; i < count; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            radius: Math.random() * 2 + 1
+        });
+    }
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("mousemove", function(event) {
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+});
+
+window.addEventListener("mouseout", function(event) {
+    if (!event.relatedTarget) {
+        mouse.x = null;
+        mouse.y = null;
+    }
+});
+
+window.addEventListener("click", function(event) {
+    for (let i = 0; i < 8; i++) {
+        particles.push({
+            x: event.clientX,
+            y: event.clientY,
+            vx: (Math.random() - 0.5) * 3,
+            vy: (Math.random() - 0.5) * 3,
+            radius: Math.random() * 2 + 1,
+            life: 70
+        });
+    }
+});
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        if (p.life !== undefined) {
+            p.life--;
+            if (p.life <= 0) {
+                particles.splice(index, 1);
+                return;
+            }
+        }
+
+        if (mouse.x !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+                p.x -= dx * 0.003;
+                p.y -= dy * 0.003;
+            }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(180, 135, 225, 0.45)";
+        ctx.fill();
+
+        particles.forEach((other, j) => {
+            if (index === j) return;
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 100) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(other.x, other.y);
+                ctx.strokeStyle =
+                    `rgba(190, 155, 225, ${0.15 * (1 - distance / 100)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        });
+    });
+
+    requestAnimationFrame(animate);
+}
+
+resizeCanvas();
+animate();
 
 </script>
 
