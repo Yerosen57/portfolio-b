@@ -2,850 +2,859 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bereket Alemayehu | Portfolio</title>
-
-  <style>
-    :root {
-      --primary: #CF9FFF;
-      --dark: #171321;
-      --light: #f8f5fc;
-      --muted: #a9a2b3;
-      --card: #211b2d;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--dark);
-      color: white;
-      overflow-x: hidden;
-    }
-
-    #background {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .cursor-glow {
-      position: fixed;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #cf9fff20, transparent 70%);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    header {
-      width: 100%;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      background: #171321dd;
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid #ffffff10;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: var(--primary);
-    }
-
-    nav {
-      display: flex;
-      gap: 30px;
-    }
-
-    nav a {
-      color: #ddd5e8;
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    section {
-      padding: 110px 10%;
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 50px;
-    }
-
-    .hero-content {
-      max-width: 620px;
-    }
-
-    .hero-content .intro {
-      color: var(--primary);
-      font-size: 17px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6vw, 70px);
-      line-height: 1.12;
-      margin-bottom: 20px;
-    }
-
-    h1 span {
-      color: var(--primary);
-    }
-
-    .hero-content p {
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 14px 27px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #171321;
-      font-weight: bold;
-      border: 2px solid var(--primary);
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    .btn:hover {
-      background: transparent;
-      color: var(--primary);
-      transform: translateY(-4px);
-    }
-
-    .outline-btn {
-      background: transparent;
-      color: var(--primary);
-      margin-left: 12px;
-    }
-
-    .profile-container {
-      width: 320px;
-      height: 380px;
-      flex-shrink: 0;
-      border: 2px solid var(--primary);
-      border-radius: 25px;
-      overflow: hidden;
-      box-shadow: 0 0 45px #cf9fff30;
-      transform: rotate(3deg);
-      transition: .4s;
-    }
-
-    .profile-container:hover {
-      transform: rotate(0deg) scale(1.03);
-    }
-
-    .profile-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 38px;
-      margin-bottom: 55px;
-    }
-
-    .section-title span {
-      color: var(--primary);
-    }
-
-    .about-content {
-      max-width: 800px;
-      margin: auto;
-      text-align: center;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 2;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .skill-card {
-      background: var(--card);
-      padding: 35px 15px;
-      text-align: center;
-      border: 1px solid #ffffff12;
-      border-radius: 14px;
-      transition: .3s;
-    }
-
-    .skill-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-8px);
-      box-shadow: 0 10px 30px #cf9fff15;
-    }
-
-    .skill-card h3 {
-      color: var(--primary);
-      font-size: 20px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .project-card {
-      max-width: 850px;
-      margin: auto;
-      background: var(--card);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #ffffff15;
-      transition: .3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-7px);
-      border-color: var(--primary);
-    }
-
-    .project-image {
-      width: 100%;
-      height: 400px;
-      overflow: hidden;
-      background: #30283b;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      transition: transform .5s;
-      display: block;
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.04);
-    }
-
-    .project-info {
-      padding: 30px;
-    }
-
-    .project-info h3 {
-      color: var(--primary);
-      font-size: 25px;
-      margin-bottom: 13px;
-    }
-
-    .project-info p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .project-tags {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .project-tags span {
-      color: var(--primary);
-      background: #cf9fff18;
-      padding: 8px 13px;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-
-    .contact-section {
-      text-align: center;
-    }
-
-    .contact-section p {
-      color: var(--muted);
-      margin-bottom: 25px;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-      border-top: 1px solid #ffffff12;
-    }
-
-    footer span {
-      color: var(--primary);
-    }
-
-    /* Contact popup */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: #000000b8;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .modal.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background: #211b2d;
-      border: 1px solid var(--primary);
-      border-radius: 16px;
-      padding: 35px;
-      width: 100%;
-      max-width: 450px;
-      position: relative;
-      box-shadow: 0 0 40px #cf9fff25;
-    }
-
-    .modal-content h2 {
-      color: var(--primary);
-      margin-bottom: 15px;
-    }
-
-    .modal-content p {
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.6;
-    }
-
-    .email {
-      color: var(--primary);
-      word-break: break-word;
-      margin-bottom: 20px;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 130px;
-      resize: vertical;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid #ffffff30;
-      background: #171321;
-      color: white;
-      font: inherit;
-      margin-bottom: 18px;
-      outline: none;
-    }
-
-    textarea:focus {
-      border-color: var(--primary);
-    }
-
-    .close {
-      position: absolute;
-      right: 18px;
-      top: 12px;
-      font-size: 27px;
-      color: var(--muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    .close:hover {
-      color: var(--primary);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: .8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 850px) {
-      .hero {
-        flex-direction: column-reverse;
-        justify-content: center;
-        text-align: center;
-        padding-top: 140px;
-      }
-
-      .profile-container {
-        width: 240px;
-        height: 280px;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      nav {
-        gap: 13px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      header {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      section {
-        padding: 90px 7%;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .project-image {
-        height: 230px;
-      }
-
-      .outline-btn {
-        margin: 12px 0 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bereket Alemayehu | Portfolio</title>
+
+<style>
+:root {
+  --primary: #CF9FFF;
+  --dark: #171321;
+  --card: #211b2d;
+  --muted: #b8afc4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--dark);
+  color: white;
+  overflow-x: hidden;
+}
+
+#background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #cf9fff20, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+header {
+  width: 100%;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  background: #171321dd;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #ffffff10;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #ddd5e8;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+section {
+  padding: 110px 10%;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.intro {
+  color: var(--primary);
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+h1 span,
+.section-title span {
+  color: var(--primary);
+}
+
+.hero-content p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 27px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #171321;
+  font-weight: bold;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.outline-btn {
+  background: transparent;
+  color: var(--primary);
+  margin-left: 12px;
+}
+
+.profile-container {
+  width: 320px;
+  height: 380px;
+  flex-shrink: 0;
+  border: 2px solid var(--primary);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 0 45px #cf9fff30;
+  transform: rotate(3deg);
+  transition: .4s;
+}
+
+.profile-container:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.profile-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 55px;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 2;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 35px 15px;
+  text-align: center;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px #cf9fff15;
+}
+
+.skill-card h3 {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* PROJECT PREVIEW */
+
+.project-card {
+  max-width: 1000px;
+  margin: auto;
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #ffffff15;
+  transition: .3s;
+}
+
+.project-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+}
+
+/* Your screenshot replaces the Explore the World design */
+.project-preview {
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  background: #30283b;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .5s;
+}
+
+.project-card:hover .project-preview img {
+  transform: scale(1.02);
+}
+
+.project-info {
+  padding: 30px;
+}
+
+.project-info h3 {
+  color: var(--primary);
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.project-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.project-tags span {
+  color: var(--primary);
+  background: #cf9fff18;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-section p {
+  color: var(--muted);
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid #ffffff12;
+}
+
+footer span {
+  color: var(--primary);
+}
+
+/* CONTACT POPUP */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000000b8;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #211b2d;
+  border: 1px solid var(--primary);
+  border-radius: 16px;
+  padding: 35px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  box-shadow: 0 0 40px #cf9fff25;
+}
+
+.modal-content h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.email {
+  color: var(--primary);
+  word-break: break-word;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #ffffff30;
+  background: #171321;
+  color: white;
+  font: inherit;
+  margin-bottom: 18px;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 27px;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.close:hover {
+  color: var(--primary);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+  .hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    padding-top: 140px;
+  }
+
+  .profile-container {
+    width: 240px;
+    height: 280px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .project-preview {
+    height: 350px;
+  }
+}
+
+@media (max-width: 520px) {
+  header {
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  section {
+    padding: 90px 7%;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-preview {
+    height: 230px;
+  }
+
+  .outline-btn {
+    margin: 12px 0 0;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <canvas id="background"></canvas>
-  <div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="background"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-  <header>
-    <a href="#home" class="logo">Bereket.</a>
+<header>
+  <a href="#home" class="logo">Bereket.</a>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
+<!-- HOME -->
+<section class="hero" id="home">
 
-    <div class="hero-content reveal">
-      <div class="intro">Hello, I'm</div>
+  <div class="hero-content reveal">
+    <div class="intro">Hello, I'm</div>
 
-      <h1>Bereket <span>Alemayehu</span></h1>
+    <h1>Bereket <span>Alemayehu</span></h1>
 
-      <p>
-        An aspiring web developer passionate about creating
-        beautiful, creative, and user-friendly digital experiences.
-      </p>
-
-      <a href="#projects" class="btn">View My Work</a>
-      <button class="btn outline-btn" onclick="openModal()">
-        Contact Me
-      </button>
-    </div>
-
-    <div class="profile-container reveal">
-      <img src="images/profile.jpg" alt="Bereket Alemayehu">
-    </div>
-
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-
-    <h2 class="section-title reveal">About <span>Me</span></h2>
-
-    <div class="about-content reveal">
-      <p>
-        My name is Bereket Alemayehu. I am interested in web development
-        and digital design. I enjoy turning ideas into visually appealing
-        and functional websites.
-      </p>
-
-      <p>
-        I am continuously learning and improving my skills while exploring
-        new ways to combine creativity and technology.
-      </p>
-    </div>
-
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-
-    <h2 class="section-title reveal">My <span>Skills</span></h2>
-
-    <div class="skills-grid">
-
-      <div class="skill-card reveal">
-        <h3>HTML</h3>
-        <p>Building website structures</p>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>CSS</h3>
-        <p>Styling and visual design</p>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>JavaScript</h3>
-        <p>Adding interactivity</p>
-      </div>
-
-      <div class="skill-card reveal">
-        <h3>Bootstrap</h3>
-        <p>Basic responsive layouts</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-
-    <h2 class="section-title reveal">My <span>Project</span></h2>
-
-    <div class="project-card reveal">
-
-      <div class="project-image">
-        <img
-          src="images/img.webp"
-          alt="Travel Landing Page project screenshot"
-        >
-      </div>
-
-      <div class="project-info">
-
-        <h3>Travel Landing Page</h3>
-
-        <p>
-          A travel-themed landing page designed to present destinations
-          and create an engaging browsing experience. This project
-          demonstrates my skills in website structure, styling, and design.
-        </p>
-
-        <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-
-        <a href="#" class="btn" target="_blank" rel="noopener">
-          View Project
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
-
-    <h2 class="section-title reveal">
-      Let's <span>Connect</span>
-    </h2>
-
-    <p class="reveal">
-      Have a project idea or an opportunity to discuss?
-      Feel free to get in touch.
+    <p>
+      An aspiring web developer passionate about creating
+      beautiful, creative, and user-friendly digital experiences.
     </p>
 
-    <button class="btn reveal" onclick="openModal()">
+    <a href="#projects" class="btn">View My Work</a>
+
+    <button class="btn outline-btn" onclick="openModal()">
       Contact Me
     </button>
+  </div>
 
-  </section>
+  <div class="profile-container reveal">
+    <img src="images/profile.jpg" alt="Bereket Alemayehu">
+  </div>
 
-  <footer>
-    <p>© 2026 <span>Bereket Alemayehu</span>. All rights reserved.</p>
-  </footer>
+</section>
 
-  <!-- CONTACT MODAL -->
-  <div class="modal" id="contactModal">
+<!-- ABOUT -->
+<section id="about">
 
-    <div class="modal-content">
+  <h2 class="section-title reveal">About <span>Me</span></h2>
 
-      <button class="close" onclick="closeModal()" aria-label="Close">
-        &times;
-      </button>
+  <div class="about-content reveal">
+    <p>
+      My name is Bereket Alemayehu. I am interested in web development
+      and digital design. I enjoy turning ideas into visually appealing
+      and functional websites.
+    </p>
 
-      <h2>Get In Touch</h2>
+    <p>
+      I am continuously learning and improving my skills while exploring
+      new ways to combine creativity and technology.
+    </p>
+  </div>
 
-      <p>You can reach me through email:</p>
+</section>
 
-      <div class="email" id="emailText">
-        your-email@example.com
+<!-- SKILLS -->
+<section id="skills">
+
+  <h2 class="section-title reveal">My <span>Skills</span></h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <h3>HTML</h3>
+      <p>Building website structures</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>CSS</h3>
+      <p>Styling and visual design</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>JavaScript</h3>
+      <p>Adding interactivity</p>
+    </div>
+
+    <div class="skill-card reveal">
+      <h3>Bootstrap</h3>
+      <p>Basic responsive layouts</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+
+  <h2 class="section-title reveal">My <span>Project</span></h2>
+
+  <div class="project-card reveal">
+
+    <!-- YOUR IMAGE IS HERE INSTEAD OF EXPLORE THE WORLD -->
+    <div class="project-preview">
+      <img
+        src="images/img.webp"
+        alt="Travel Landing Page screenshot"
+      >
+    </div>
+
+    <div class="project-info">
+
+      <h3>Travel Landing Page</h3>
+
+      <p>
+        A travel-themed landing page designed to present destinations
+        and create an engaging browsing experience. This project
+        demonstrates my skills in website structure, styling, and design.
+      </p>
+
+      <div class="project-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
       </div>
 
-      <p>Or write me a message below:</p>
-
-      <form id="contactForm">
-
-        <textarea
-          id="message"
-          placeholder="Write your message here..."
-          required
-        ></textarea>
-
-        <button type="submit" class="btn">
-          Send Message
-        </button>
-
-      </form>
+      <a href="#" class="btn" target="_blank" rel="noopener">
+        View Project
+      </a>
 
     </div>
 
   </div>
 
-  <script>
-    // Replace this with your real email address
-    const emailAddress = "your-email@example.com";
+</section>
 
-    document.getElementById("emailText").textContent = emailAddress;
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
 
-    // Contact popup
-    const modal = document.getElementById("contactModal");
+  <h2 class="section-title reveal">
+    Let's <span>Connect</span>
+  </h2>
 
-    function openModal() {
-      modal.classList.add("active");
-    }
+  <p class="reveal">
+    Have a project idea or an opportunity to discuss?
+    Feel free to get in touch.
+  </p>
 
-    function closeModal() {
-      modal.classList.remove("active");
-    }
+  <button class="btn reveal" onclick="openModal()">
+    Contact Me
+  </button>
 
-    modal.addEventListener("click", function(event) {
-      if (event.target === modal) {
-        closeModal();
+</section>
+
+<footer>
+  <p>© 2026 <span>Bereket Alemayehu</span>. All rights reserved.</p>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal" id="contactModal">
+
+  <div class="modal-content">
+
+    <button class="close" onclick="closeModal()" aria-label="Close">
+      &times;
+    </button>
+
+    <h2>Get In Touch</h2>
+
+    <p>You can reach me through email:</p>
+
+    <div class="email" id="emailText">
+      your-email@example.com
+    </div>
+
+    <p>Or write me a message below:</p>
+
+    <form id="contactForm">
+
+      <textarea
+        id="message"
+        placeholder="Write your message here..."
+        required
+      ></textarea>
+
+      <button type="submit" class="btn">
+        Send Message
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+  // Add your email address here
+  const emailAddress = "your-email@example.com";
+
+  document.getElementById("emailText").textContent = emailAddress;
+
+  // Contact popup
+  const modal = document.getElementById("contactModal");
+
+  function openModal() {
+    modal.classList.add("active");
+  }
+
+  function closeModal() {
+    modal.classList.remove("active");
+  }
+
+  modal.addEventListener("click", function(event) {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeModal();
+  });
+
+  // Email message
+  document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (!message) return;
+
+    const subject = encodeURIComponent("Portfolio Contact");
+    const body = encodeURIComponent(message);
+
+    window.location.href =
+      `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
       }
     });
+  }, { threshold: 0.12 });
 
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        closeModal();
-      }
-    });
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
 
-    // Send email
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-      event.preventDefault();
+  // Interactive background
+  const canvas = document.getElementById("background");
+  const ctx = canvas.getContext("2d");
+  const glow = document.getElementById("cursorGlow");
 
-      const message = document.getElementById("message").value.trim();
+  let particles = [];
+  let mouse = { x: null, y: null };
+  let ripples = [];
 
-      if (!message) return;
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    createParticles();
+  }
 
-      const subject = encodeURIComponent("Portfolio Contact");
-      const body = encodeURIComponent(message);
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.radius = Math.random() * 2 + 1;
+    }
 
-      window.location.href =
-        `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-    });
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
 
-    // Scroll reveal animation
-    const revealElements = document.querySelectorAll(".reveal");
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
 
-    const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 120 && distance > 0) {
+          const force = (120 - distance) / 120;
+          this.x += (dx / distance) * force * 2;
+          this.y += (dy / distance) * force * 2;
         }
-      });
-    }, { threshold: 0.12 });
-
-    revealElements.forEach(element => observer.observe(element));
-
-    // Interactive background
-    const canvas = document.getElementById("background");
-    const ctx = canvas.getContext("2d");
-    const glow = document.getElementById("cursorGlow");
-
-    let particles = [];
-    let mouse = { x: null, y: null };
-    let ripples = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      createParticles();
+      }
     }
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.radius = Math.random() * 2 + 1;
-      }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#CF9FFF";
+      ctx.fill();
+    }
+  }
 
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
+  function createParticles() {
+    const count = Math.min(
+      100,
+      Math.floor((canvas.width * canvas.height) / 11000)
+    );
 
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    particles = [];
 
-        if (mouse.x !== null && mouse.y !== null) {
-          const dx = this.x - mouse.x;
-          const dy = this.y - mouse.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle());
+    }
+  }
 
-          if (distance < 120 && distance > 0) {
-            const force = (120 - distance) / 120;
-            this.x += (dx / distance) * force * 2;
-            this.y += (dy / distance) * force * 2;
-          }
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((particle, index) => {
+      particle.update();
+      particle.draw();
+
+      for (let j = index + 1; j < particles.length; j++) {
+        const other = particles[j];
+        const dx = particle.x - other.x;
+        const dy = particle.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 110) {
+          ctx.beginPath();
+          ctx.moveTo(particle.x, particle.y);
+          ctx.lineTo(other.x, other.y);
+          ctx.strokeStyle =
+            `rgba(207, 159, 255, ${1 - distance / 110})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
         }
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "#CF9FFF";
-        ctx.fill();
-      }
-    }
-
-    function createParticles() {
-      const count = Math.min(
-        100,
-        Math.floor((canvas.width * canvas.height) / 11000)
-      );
-
-      particles = [];
-
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle());
-      }
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((particle, index) => {
-        particle.update();
-        particle.draw();
-
-        for (let j = index + 1; j < particles.length; j++) {
-          const other = particles[j];
-          const dx = particle.x - other.x;
-          const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 110) {
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle =
-              `rgba(207, 159, 255, ${1 - distance / 110})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      });
-
-      ripples.forEach((ripple, index) => {
-        ripple.radius += 2;
-        ripple.alpha -= 0.015;
-
-        ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(207, 159, 255, ${Math.max(0, ripple.alpha)})`;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        if (ripple.alpha <= 0) {
-          ripples.splice(index, 1);
-        }
-      });
-
-      requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("mousemove", function(event) {
-      mouse.x = event.clientX;
-      mouse.y = event.clientY;
-
-      glow.style.left = event.clientX + "px";
-      glow.style.top = event.clientY + "px";
-    });
-
-    window.addEventListener("mouseout", function(event) {
-      if (!event.relatedTarget) {
-        mouse.x = null;
-        mouse.y = null;
       }
     });
 
-    window.addEventListener("click", function(event) {
-      ripples.push({
-        x: event.clientX,
-        y: event.clientY,
-        radius: 0,
-        alpha: 0.8
-      });
+    ripples.forEach((ripple, index) => {
+      ripple.radius += 2;
+      ripple.alpha -= 0.015;
+
+      ctx.beginPath();
+      ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+      ctx.strokeStyle =
+        `rgba(207, 159, 255, ${Math.max(0, ripple.alpha)})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      if (ripple.alpha <= 0) {
+        ripples.splice(index, 1);
+      }
     });
 
-    window.addEventListener("resize", resizeCanvas);
+    requestAnimationFrame(animate);
+  }
 
-    resizeCanvas();
-    animate();
-  </script>
+  window.addEventListener("mousemove", function(event) {
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+
+    glow.style.left = event.clientX + "px";
+    glow.style.top = event.clientY + "px";
+  });
+
+  window.addEventListener("mouseout", function(event) {
+    if (!event.relatedTarget) {
+      mouse.x = null;
+      mouse.y = null;
+    }
+  });
+
+  window.addEventListener("click", function(event) {
+    ripples.push({
+      x: event.clientX,
+      y: event.clientY,
+      radius: 0,
+      alpha: 0.8
+    });
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+
+  resizeCanvas();
+  animate();
+</script>
 
 </body>
 </html>
+
 
 
